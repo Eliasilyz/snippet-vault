@@ -78,3 +78,4 @@ function buildPreview(content, query, nameOnly) {
 }
 
 module.exports = register;
+module.exports.buildPreview = buildPreview;
