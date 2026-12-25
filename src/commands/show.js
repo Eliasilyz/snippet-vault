@@ -1,6 +1,7 @@
 'use strict';
 
 const { readSnippets, findByName } = require('../store');
+const { formatMissingSnippet } = require('../formatter');
 
 /**
  * Registers the `snippet show <name>` command.
@@ -20,8 +21,7 @@ function register(program) {
       const snippet = findByName(snippets, name);
 
       if (!snippet) {
-        console.error(`Error: No snippet found with the name "${name}".`);
-        console.error('Use `snippet list` to see all available snippets.');
+        console.error(formatMissingSnippet(name, snippets));
         process.exit(1);
       }
 

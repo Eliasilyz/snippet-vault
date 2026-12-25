@@ -1,6 +1,6 @@
 'use strict';
 
-const { formatDate, truncate } = require('../src/formatter');
+const { formatDate, truncate, suggestName } = require('../src/formatter');
 
 describe('formatDate', () => {
   test('formats a valid ISO string to YYYY-MM-DD', () => {
@@ -39,5 +39,23 @@ describe('truncate', () => {
   test('returns empty string for falsy input', () => {
     expect(truncate('')).toBe('');
     expect(truncate(null)).toBe('');
+  });
+});
+
+describe('suggestName', () => {
+  test('returns the closest match with its original casing', () => {
+    const snippets = [{ name: 'FooBar12' }, { name: 'Foo-Bar' }];
+    expect(suggestName('foobar', snippets)).toBe('Foo-Bar');
+  });
+
+  test('accepts three edits, but rejects four or an empty vault', () => {
+    const snippets = [{ name: 'example' }];
+    expect(suggestName('exa123e', snippets)).toBe('example');
+    expect(suggestName('exa1234', snippets)).toBeNull();
+    expect(suggestName('test', [])).toBeNull();
+  });
+
+  test('keeps the first equally close name', () => {
+    expect(suggestName('logs', [{ name: 'log' }, { name: 'log3' }])).toBe('log');
   });
 });
